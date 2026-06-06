@@ -1,78 +1,26 @@
-# Shopify App Template - Extension only
+# Bundle Transform App — Shopify Cart Transform Function
 
-This is a template for building an [extension-only Shopify app](https://shopify.dev/docs/apps/build/app-extensions/build-extension-only-app). It contains the basics for building a Shopify app that uses only app extensions.
+A custom Shopify Cart Transform Function that restructures multi-pack product bundles at checkout. Built for stores with large SKU catalogues where customers select bundle options on the storefront and the cart needs to reflect the correct component products at checkout.
 
-This template doesn't include a server or the ability to embed a page in the Shopify Admin. If you want either of these capabilities, choose the [Remix app template](https://github.com/Shopify/shopify-app-template-remix) instead.
+## What it does
+- Intercepts the cart at checkout using Shopify's Cart Transform API
+- Expands or restructures bundle line items into their component products
+- Ensures warehouse receives accurate pick-and-pack information per order
+- Serverless — runs entirely inside Shopify's Function runtime with no backend
 
-Whether you choose to use this template or another one, you can use your preferred package manager and the Shopify CLI with [these steps](#installing-the-template).
+## Tech stack
+- Shopify Functions (cart.transform.run)
+- JavaScript
+- Shopify CLI
 
-## Benefits
+## How it works
+Shopify invokes the Cart Transform Function before checkout is finalised. The Function receives the current cart, identifies bundle line items, and returns a transformed cart with the correct component breakdown. No external API calls are made — all logic runs inside Shopify's WASM runtime.
 
-Shopify apps are built on a variety of Shopify tools to create a great merchant experience. The [create an app](https://shopify.dev/docs/apps/getting-started/create) tutorial in our developer documentation will guide you through creating a Shopify app.
+## Setup
+1. Clone the repo
+2. Copy `.env.example` to `.env` and fill in your values
+3. Run `shopify app dev` to start local development
+4. Deploy with `shopify app deploy`
 
-This app template does little more than install the CLI and scaffold a repository.
-
-## Getting started
-
-### Requirements
-
-1. You must [download and install Node.js](https://nodejs.org/en/download/) if you don't already have it.
-1. You must [create a Shopify partner account](https://partners.shopify.com/signup) if you don’t have one.
-1. You must create a store for testing if you don't have one, either a [development store](https://help.shopify.com/en/partners/dashboard/development-stores#create-a-development-store) or a [Shopify Plus sandbox store](https://help.shopify.com/en/partners/dashboard/managing-stores/plus-sandbox-store).
-
-### Installing the template
-
-This template can be installed using your preferred package manager:
-
-Using yarn:
-
-```shell
-yarn create @shopify/app
-```
-
-Using npm:
-
-```shell
-npm init @shopify/app@latest
-```
-
-Using pnpm:
-
-```shell
-pnpm create @shopify/app@latest
-```
-
-This will clone the template and install the required dependencies.
-
-#### Local Development
-
-[The Shopify CLI](https://shopify.dev/docs/apps/tools/cli) connects to an app in your Partners dashboard. It provides environment variables and runs commands in parallel.
-
-You can develop locally using your preferred package manager. Run one of the following commands from the root of your app.
-
-Using yarn:
-
-```shell
-yarn dev
-```
-
-Using npm:
-
-```shell
-npm run dev
-```
-
-Using pnpm:
-
-```shell
-pnpm run dev
-```
-
-Open the URL generated in your console. Once you grant permission to the app, you can start development (such as generating extensions).
-
-## Developer resources
-
-- [Introduction to Shopify apps](https://shopify.dev/docs/apps/getting-started)
-- [App extensions](https://shopify.dev/docs/apps/build/app-extensions)
-- [Extension only apps](https://shopify.dev/docs/apps/build/app-extensions/build-extension-only-app)
-- [Shopify CLI](https://shopify.dev/docs/apps/tools/cli)
+## Environment variables
+See `.env.example` for required configuration.
