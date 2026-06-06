@@ -1,0 +1,28 @@
+query RunInput {
+  cart {
+    lines {
+      id
+      quantity
+      cost {
+        amountPerQuantity {
+          amount
+          currencyCode
+        }
+      }
+      merchandise {
+        # --- ADD THIS LINE BELOW ---
+        __typename 
+        # ---------------------------
+        ... on ProductVariant {
+          id
+          component: metafield(namespace: "custom", key: "bundle_component") {
+            value
+          }
+          bundleQty: metafield(namespace: "custom", key: "bundle_quantity") {
+            value
+          }
+        }
+      }
+    }
+  }
+}
